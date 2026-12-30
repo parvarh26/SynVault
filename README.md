@@ -1,4 +1,4 @@
-# SynVault — DAO Treasury Smart Contract System
+# SynVault: DAO Treasury Smart Contract System
 
 **SynVault** is an Ethereum DAO treasury smart contract workspace built for the **Zero to One 24h Hackathon** (**Top 3 Winner**, team *Syntax Syndicate*). It provides an owner-governed, reentrancy-protected ETH vault with transparent on-chain deposit and withdrawal events for DAO treasury dashboards.
 
@@ -8,8 +8,8 @@ Built with **Solidity `^0.8.28`** and **OpenZeppelin Contracts** (`Ownable`, `Re
 
 - **Open ETH Deposits:** Accepts direct ETH transfers (`receive()`) and explicit calls to `deposit()` (`nonReentrant`), requiring non-zero ETH values.
 - **Role-Restricted Withdrawals:** Restricts treasury disbursements to the contract owner via `onlyOwner` and `nonReentrant`:
-  - `withdraw(uint256 amount)` — transfers `amount` (in wei) to `owner()`.
-  - `withdrawTo(address to, uint256 amount)` — transfers `amount` (in wei) to a specified recipient address.
+  - `withdraw(uint256 amount)`: transfers `amount` (in wei) to `owner()`.
+  - `withdrawTo(address to, uint256 amount)`: transfers `amount` (in wei) to a specified recipient address.
 - **On-Chain Activity & Balance Reads:**
   - Emits indexed `Deposit(address indexed from, uint256 amount, uint256 timestamp)` and `Withdraw(address indexed to, uint256 amount, uint256 timestamp)` events for frontend activity feeds.
   - Exposes `getTreasuryBalance()` to query total ETH held by the vault.
