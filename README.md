@@ -1,57 +1,46 @@
-# Sample Hardhat 3 Beta Project (`mocha` and `ethers`)
+# SynVault — DAO Treasury Smart Contract System
 
-This project showcases a Hardhat 3 Beta project using `mocha` for tests and the `ethers` library for Ethereum interactions.
+**SynVault** is an Ethereum DAO treasury smart contract workspace built for the **Zero to One 24h Hackathon** (**Top 3 Winner**, team *Syntax Syndicate*). It provides an owner-governed, reentrancy-protected ETH vault with transparent on-chain deposit and withdrawal events for DAO treasury dashboards.
 
-To learn more about the Hardhat 3 Beta, please visit the [Getting Started guide](https://hardhat.org/docs/getting-started#getting-started-with-hardhat-3). To share your feedback, join our [Hardhat 3 Beta](https://hardhat.org/hardhat3-beta-telegram-group) Telegram group or [open an issue](https://github.com/NomicFoundation/hardhat/issues/new) in our GitHub issue tracker.
+## Core Smart Contract (`contracts/SynVault.sol`)
 
-## Project Overview
+Built with **Solidity `^0.8.28`** and **OpenZeppelin Contracts** (`Ownable`, `ReentrancyGuard`):
 
-This example project includes:
+- **Open ETH Deposits:** Accepts direct ETH transfers (`receive()`) and explicit calls to `deposit()` (`nonReentrant`), requiring non-zero ETH values.
+- **Role-Restricted Withdrawals:** Restricts treasury disbursements to the contract owner via `onlyOwner` and `nonReentrant`:
+  - `withdraw(uint256 amount)` — transfers `amount` (in wei) to `owner()`.
+  - `withdrawTo(address to, uint256 amount)` — transfers `amount` (in wei) to a specified recipient address.
+- **On-Chain Activity & Balance Reads:**
+  - Emits indexed `Deposit(address indexed from, uint256 amount, uint256 timestamp)` and `Withdraw(address indexed to, uint256 amount, uint256 timestamp)` events for frontend activity feeds.
+  - Exposes `getTreasuryBalance()` to query total ETH held by the vault.
 
-- A simple Hardhat configuration file.
-- Foundry-compatible Solidity unit tests.
-- TypeScript integration tests using `mocha` and ethers.js
-- Examples demonstrating how to connect to different types of networks, including locally simulating OP mainnet.
+## Tech Stack
 
-## Usage
+- **Smart Contracts:** Solidity `^0.8.28`, OpenZeppelin (`Ownable`, `ReentrancyGuard`)
+- **Tooling & Testing:** Hardhat, TypeScript, Ethers.js v6, Mocha, Chai, Foundry `forge-std`
+- **Network Config:** Local Hardhat simulation and Sepolia testnet support via environment variables
 
-### Running Tests
+## Repository Structure
 
-To run all the tests in the project, execute the following command:
+```text
+SynVault/
+├── contracts/
+│   └── SynVault.sol        # Core DAO treasury vault contract
+├── test/
+│   └── SynVault.test.ts    # Contract tests (Chai / Ethers.js)
+├── ignition/
+│   └── modules/            # Hardhat Ignition deployment modules
+├── scripts/                # Transaction utility scripts
+├── hardhat.config.cjs      # Hardhat compiler & network configuration
+└── package.json            # Project metadata and dependencies
+```
 
-```shell
+## Local Setup
+
+```bash
+npm install
+npx hardhat compile
 npx hardhat test
 ```
 
-You can also selectively run the Solidity or `mocha` tests:
-
-```shell
-npx hardhat test solidity
-npx hardhat test mocha
-```
-
-### Make a deployment to Sepolia
-
-This project includes an example Ignition module to deploy the contract. You can deploy this module to a locally simulated chain or to Sepolia.
-
-To run the deployment to a local chain:
-
-```shell
-npx hardhat ignition deploy ignition/modules/Counter.ts
-```
-
-To run the deployment to Sepolia, you need an account with funds to send the transaction. The provided Hardhat configuration includes a Configuration Variable called `SEPOLIA_PRIVATE_KEY`, which you can use to set the private key of the account you want to use.
-
-You can set the `SEPOLIA_PRIVATE_KEY` variable using the `hardhat-keystore` plugin or by setting it as an environment variable.
-
-To set the `SEPOLIA_PRIVATE_KEY` config variable using `hardhat-keystore`:
-
-```shell
-npx hardhat keystore set SEPOLIA_PRIVATE_KEY
-```
-
-After setting the variable, you can run the deployment with the Sepolia network:
-
-```shell
-npx hardhat ignition deploy --network sepolia ignition/modules/Counter.ts
-```
+> Configure local network variables in `.env` (never commit real mainnet/testnet private keys or RPC secrets).
